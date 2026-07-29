@@ -1,0 +1,33 @@
+# PetFinder database settings.
+#
+# You usually do NOT need this file. With no db.properties present, PetFinder
+# uses a built-in H2 database stored in petfinder.mv.db next to the app, which
+# needs no installation and no server. Tables are created automatically.
+#
+# Copy this file to "db.properties" only if you want to point the app somewhere
+# else - typically a real Oracle instance.
+#
+#     Windows : copy db.properties.example db.properties
+#     Linux   : cp db.properties.example db.properties
+#
+# db.properties is listed in .gitignore, so your password never gets committed.
+
+
+# --- Option 1: embedded H2 (the default; no server required) ----------------
+db.url=jdbc:h2:./petfinder
+db.user=petfinder
+db.password=
+
+
+# --- Option 2: Oracle -------------------------------------------------------
+# Comment out the three lines above and uncomment these.
+#
+#   Oracle XE 11g      -> jdbc:oracle:thin:@localhost:1521:xe
+#   Oracle XE 18c/21c  -> jdbc:oracle:thin:@localhost:1521/XEPDB1
+#
+# Using SYSTEM works but is bad practice; prefer a dedicated user that owns
+# only the three PetFinder tables.
+#
+#db.url=jdbc:oracle:thin:@localhost:1521:xe
+#db.user=system
+#db.password=your_password_here

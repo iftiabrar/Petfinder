@@ -1,0 +1,40 @@
+# --- Compiled output -----------------------------------------------------
+*.class
+
+# --- Local configuration and secrets --------------------------------------
+# Real database credentials. Only db.properties.example belongs in the repo.
+db.properties
+
+# --- Local runtime data ---------------------------------------------------
+# Data.txt holds account details written by the app at runtime. It is created
+# automatically on first run and must never be committed - it contains real
+# usernames, emails, phone numbers and plaintext passwords.
+Data.txt
+
+# The four sample photos already in PostImage/ are committed so a fresh clone
+# has something to display. If you would rather keep runtime uploads out of the
+# repo entirely, uncomment the next line.
+# PostImage/*.jpg
+
+# --- Database files created at runtime ------------------------------------
+# The embedded H2 database lives in these. They are generated on first run and
+# hold whatever accounts and basket contents you created while testing.
+*.mv.db
+*.trace.db
+
+# --- Third party drivers --------------------------------------------------
+# ojdbc8.jar and h2.jar are deliberately NOT ignored. Committing them means
+# anyone who clones the repo can run the app straight away instead of hunting
+# for downloads. Both are redistributable; see LICENSE.
+
+# --- Editors and OS junk --------------------------------------------------
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+Thumbs.db
+desktop.ini
+.DS_Store
